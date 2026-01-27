@@ -7,6 +7,15 @@ The simulation models how an operating system schedules tasks, handles limited r
 
 ---
 
+
+
+<p align="center">
+  <img src="img.png" alt="Hospital Simulation Dashboard" width="800">
+</p>
+
+A multi-threaded hospital management simulation developed as an Operating Systems project...
+
+
 ## 👥 Team Members
 - Jawad Ur Rehman  
 - Roohen  
