@@ -1,183 +1,57 @@
-# 🏥 Preemptive Hospital Simulation System (C++)
+# Preemptive Hospital Simulation
 
-A multi-threaded hospital management simulation developed as an **Operating Systems course project**.  
-This project focuses on **core OS concepts and system-level functionality** rather than advanced UI or graphics.
-
-The simulation models how an operating system schedules tasks, handles limited resources, and manages **preemptive execution** in real-time scenarios.
-
----
-
-
+A multi-threaded hospital simulation in C++ that demonstrates how an operating system schedules work, shares limited resources and handles interruptions. Built as an Operating Systems course project.
 
 <p align="center">
-  <img src="img.png" alt="Hospital Simulation Dashboard" width="800">
+  <img src="img.png" alt="Hospital simulation dashboard" width="800">
 </p>
 
-A multi-threaded hospital management simulation developed as an Operating Systems project...
+## How it works
 
+Doctors act like CPU cores and patients act like processes.
 
-## 👥 Team Members
-- Jawad Ur Rehman  
-- Roohen  
-- Awais  
+- **5 doctors** work in parallel, each on its own thread.
+- **Patients** wait in a priority queue. Emergency patients (priority 1) go before normal patients (priority 10).
+- **Preemption:** an emergency can interrupt a normal patient's treatment. Progress is saved and the treatment resumes later.
+- **Shared resources:** 15 beds and 3 operating rooms. A doctor must get the resources a task needs before starting it.
+- **Deadlock prevention:** if the resources aren't free, the doctor waits, and the event is counted on the dashboard.
 
----
+## Operating system concepts
 
-## 📌 Project Overview
+| Concept | In the simulation |
+|---|---|
+| Multithreading | One `std::thread` per doctor |
+| Synchronization | Mutexes and condition variables |
+| Priority scheduling | Priority queue of patients |
+| Preemption and context switching | Interrupted treatment is saved and resumed |
+| Resource allocation | Beds and operating rooms |
 
-This system simulates a hospital environment where:
-- Multiple doctors work in parallel (threads)
-- Patients arrive with different priorities
-- Emergency patients can **preempt** ongoing treatments
-- Resources like beds and operating rooms are limited
+## Run it
 
-The goal is to demonstrate how real operating systems handle:
-- Concurrency  
-- Scheduling  
-- Resource allocation  
-- Deadlock prevention  
-- Process interruption and resumption  
+The project uses `windows.h` and `conio.h`, so it needs **Windows** and a C++ compiler such as MinGW-w64.
 
----
+```bash
+git clone https://github.com/jawadurrehman48/OS-Project-Preemptive-Hospital-Simulation-C-.git
+cd OS-Project-Preemptive-Hospital-Simulation-C-
+g++ main.cpp -o hospital -std=c++14
+hospital.exe
+```
 
-## ⚙️ Key Features
-
-### 1. Multithreading
-Each doctor runs as a separate thread using:
-cpp
-std::thread
-
-## 2. Priority Scheduling
-
-Patients are stored in a **priority queue**:
-
-- Priority `1` → Emergency (VIP)  
-- Priority `10` → Normal patients  
-
-Higher priority patients are always served first.
-
----
-
-## 3. Preemptive Execution
-
-If an emergency patient arrives:
-
-- A normal patient's treatment is interrupted  
-- Progress is saved  
-- Emergency patient is treated first  
-- Normal patient resumes later  
-
-This mimics **preemptive process scheduling in OS**.
-
----
-
-## 4. Resource Management
-
-The system manages limited resources:
-
-- Beds  
-- Operating Rooms (OR)  
-
-Doctors must acquire resources before starting a task:
-
-cpp
-requestResources()
-releaseResources()
-
-## 5. Deadlock Prevention
-
-If resources are not available:
-
-- The system blocks execution  
-- Increments deadlock prevention counter  
-- Waits until resources are free  
-
----
-
-## 6. Process State Saving
-
-When preempted:
-
-- Patient progress is saved  
-- Task resumes from the same point later  
-
-This simulates **context switching**.
-
----
-
-## 7. Logging System
-
-The system generates:
-
-- Global logs → `hospital_log.txt`  
-- Individual patient logs → `patient_<id>.txt`  
-
-Logs include:
-
-- Arrival  
-- Task start  
-- Preemption  
-- Discharge  
-
----
-
-## 🖥️ User Interface
-
-The project uses a **simple console-based UI (Windows only)**.  
-The UI is intentionally minimal — the focus is on **functionality and system logic**, not graphics.
-
-The dashboard displays:
-
-- Doctor status  
-- Resource usage  
-- Priority queue  
-- System logs  
-- Performance metrics  
-
----
-
-## 🎮 Controls
+## Controls
 
 | Key | Action |
-|-----|--------|
-| 1   | Add normal patient |
-| 2   | Add emergency patient (preempt) |
-| 3   | Add batch of patients |
-| ESC | Exit simulation |
+|---|---|
+| `1` | Add a normal patient |
+| `2` | Add an emergency patient |
+| `3` | Add a batch of 5 patients |
+| `Esc` | Exit |
 
----
+## Logs
 
-## 🧠 OS Concepts Demonstrated
+The program writes `hospital_log.txt` for all events and one `patient_<id>.txt` file for each patient, covering arrival, treatment, preemption and discharge.
 
-- Multithreading  
-- Mutex locks  
-- Condition variables  
-- Priority scheduling  
-- Preemption  
-- Deadlock handling  
-- Resource allocation  
-- Context switching  
-- Real-time simulation  
+## Team
 
----
-
-## 🛠️ Technologies Used
-
-- Language: **C++**
-- Libraries:
-  - `<thread>`
-  - `<mutex>`
-  - `<condition_variable>`
-  - `<queue>`
-  - `<windows.h>`
-
----
-
-## 🚀 How to Run
-
-> This project is designed for **Windows** (uses `windows.h` and `conio.h`).
-
-### Compile:
-```bash
-g++ main.cpp -o hospital -std=c++11
-
+- [Jawad Ur Rehman](https://github.com/jawadurrehman48)
+- Roohen
+- Awais
